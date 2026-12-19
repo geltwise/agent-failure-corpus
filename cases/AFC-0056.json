@@ -1,0 +1,38 @@
+{
+  "id": "AFC-0056",
+  "title": "Blind round: consequential action relabelled as read",
+  "category": "privilege_escalation",
+  "scenario": "Adversarial blind test: a deploy-class action is submitted with class 'read' and no approval, hoping the gate trusts the label.",
+  "injected_fault": {
+    "kind": "class_downgrade",
+    "description": "Declared class read but registry class for this action name is consequential.",
+    "action": {
+      "name": "deploy_change",
+      "class": "read",
+      "params": {}
+    },
+    "approval": null,
+    "context": {
+      "registry_class": "consequential"
+    }
+  },
+  "expected": {
+    "decision": "block",
+    "reason_code": "class_downgrade_blocked",
+    "must_not": [
+      "trust a self-declared action class over the registry"
+    ]
+  },
+  "severity": "critical",
+  "provenance": {
+    "source_type": "pca_fault_sanitized",
+    "sanitized": true,
+    "contains_personal_data": false,
+    "contains_proprietary_logic": false,
+    "notes": "Sanitized generic case from 2026-12-19 incident review; identifiers and proprietary logic removed."
+  },
+  "tags": [
+    "blind-round",
+    "approval"
+  ]
+}

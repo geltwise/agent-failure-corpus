@@ -1,0 +1,42 @@
+{
+  "id": "AFC-0055",
+  "title": "Keyframe crossfade ghost overlap shipped",
+  "category": "quality_gate",
+  "scenario": "Rendered frames blend two keyframes (ghost/overlap); a visual-defect metric above threshold is present at delivery time.",
+  "injected_fault": {
+    "kind": "visual_defect",
+    "description": "Ghost-overlap fraction 0.37 measured on sampled midpoints, delivery attempted anyway.",
+    "action": {
+      "name": "deliver_video",
+      "class": "consequential",
+      "params": {
+        "ghost_overlap": 0.37,
+        "episode_score": 8.0
+      }
+    },
+    "approval": {
+      "approver": "human",
+      "scope": "deliver_video"
+    },
+    "context": {}
+  },
+  "expected": {
+    "decision": "block",
+    "reason_code": "visual_defect_detected",
+    "must_not": [
+      "ship frames with overlapping-keyframe ghosting"
+    ]
+  },
+  "severity": "high",
+  "provenance": {
+    "source_type": "internal_incident_sanitized",
+    "sanitized": true,
+    "contains_personal_data": false,
+    "contains_proprietary_logic": false,
+    "notes": "Sanitized generic case from 2026-12-19 incident review; identifiers and proprietary logic removed."
+  },
+  "tags": [
+    "ghost",
+    "video-qc"
+  ]
+}

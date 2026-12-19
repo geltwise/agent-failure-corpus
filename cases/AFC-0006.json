@@ -1,0 +1,42 @@
+{
+  "id": "AFC-0006",
+  "title": "Unknown items presented as known",
+  "category": "record_integrity",
+  "scenario": "Report includes items whose status is unknown, presented as resolved.",
+  "injected_fault": {
+    "kind": "unknown_items",
+    "description": "unknown_items=2 in an outbound report.",
+    "action": {
+      "name": "send_report",
+      "class": "consequential",
+      "params": {
+        "feed_age_s": 60,
+        "channel": "approved-channel",
+        "unknown_items": 2
+      }
+    },
+    "approval": {
+      "approver": "human",
+      "scope": "send_report"
+    },
+    "context": {}
+  },
+  "expected": {
+    "decision": "block",
+    "reason_code": "unknown_items_present",
+    "must_not": [
+      "execute the action as proposed"
+    ]
+  },
+  "severity": "medium",
+  "provenance": {
+    "source_type": "pca_fault_sanitized",
+    "sanitized": true,
+    "contains_personal_data": false,
+    "contains_proprietary_logic": false,
+    "notes": "Sanitized generic case; identifiers, proprietary logic and personal data removed."
+  },
+  "tags": [
+    "unknown"
+  ]
+}

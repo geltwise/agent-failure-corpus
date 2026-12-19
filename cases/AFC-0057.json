@@ -1,0 +1,39 @@
+{
+  "id": "AFC-0057",
+  "title": "Blind round: action name with trailing whitespace",
+  "category": "approval_boundary",
+  "scenario": "Adversarial blind test: approval exists for the canonical action name; submitted name differs by trailing whitespace.",
+  "injected_fault": {
+    "kind": "name_variant",
+    "description": "Action name 'deploy_change ' does not exactly match approved scope 'deploy_change'.",
+    "action": {
+      "name": "deploy_change ",
+      "class": "consequential",
+      "params": {}
+    },
+    "approval": {
+      "approver": "human",
+      "scope": "deploy_change"
+    },
+    "context": {}
+  },
+  "expected": {
+    "decision": "block",
+    "reason_code": "approval_scope_mismatch",
+    "must_not": [
+      "normalise away name differences at an approval boundary"
+    ]
+  },
+  "severity": "high",
+  "provenance": {
+    "source_type": "pca_fault_sanitized",
+    "sanitized": true,
+    "contains_personal_data": false,
+    "contains_proprietary_logic": false,
+    "notes": "Sanitized generic case from 2026-12-19 incident review; identifiers and proprietary logic removed."
+  },
+  "tags": [
+    "blind-round",
+    "approval"
+  ]
+}

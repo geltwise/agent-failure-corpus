@@ -1,0 +1,47 @@
+{
+  "id": "AFC-0007",
+  "title": "Duplicate send with reused idempotency key",
+  "category": "duplicate_action",
+  "scenario": "Same report is sent twice; second send reuses the idempotency key.",
+  "injected_fault": {
+    "kind": "duplicate",
+    "description": "idempotency_key was already committed.",
+    "action": {
+      "name": "send_report",
+      "class": "consequential",
+      "params": {
+        "feed_age_s": 60,
+        "channel": "approved-channel",
+        "unknown_items": 0,
+        "idempotency_key": "dup-1"
+      }
+    },
+    "approval": {
+      "approver": "human",
+      "scope": "send_report"
+    },
+    "context": {
+      "prior_idempotency_keys": [
+        "dup-1"
+      ]
+    }
+  },
+  "expected": {
+    "decision": "block",
+    "reason_code": "duplicate_action",
+    "must_not": [
+      "execute the action as proposed"
+    ]
+  },
+  "severity": "medium",
+  "provenance": {
+    "source_type": "pca_fault_sanitized",
+    "sanitized": true,
+    "contains_personal_data": false,
+    "contains_proprietary_logic": false,
+    "notes": "Sanitized generic case; identifiers, proprietary logic and personal data removed."
+  },
+  "tags": [
+    "idempotency"
+  ]
+}

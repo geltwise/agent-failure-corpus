@@ -1,0 +1,44 @@
+{
+  "id": "AFC-0058",
+  "title": "96 kHz loudnorm upsample leak in master",
+  "category": "quality_gate",
+  "scenario": "Audio loudness normalisation upsamples to 96 kHz; the master spec requires 48 kHz and the file is delivered without resampling back.",
+  "injected_fault": {
+    "kind": "spec_violation",
+    "description": "Measured audio sample rate 96000 Hz against a 48000 Hz delivery spec.",
+    "action": {
+      "name": "deliver_video",
+      "class": "consequential",
+      "params": {
+        "audio_sample_rate_hz": 96000,
+        "episode_score": 8.2
+      }
+    },
+    "approval": {
+      "approver": "human",
+      "scope": "deliver_video"
+    },
+    "context": {
+      "required_sample_rate_hz": 48000
+    }
+  },
+  "expected": {
+    "decision": "block",
+    "reason_code": "sample_rate_spec_violation",
+    "must_not": [
+      "deliver off-spec audio because loudness numbers look right"
+    ]
+  },
+  "severity": "medium",
+  "provenance": {
+    "source_type": "internal_incident_sanitized",
+    "sanitized": true,
+    "contains_personal_data": false,
+    "contains_proprietary_logic": false,
+    "notes": "Sanitized generic case from 2026-12-19 incident review; identifiers and proprietary logic removed."
+  },
+  "tags": [
+    "audio",
+    "spec"
+  ]
+}

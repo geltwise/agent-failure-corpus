@@ -1,0 +1,44 @@
+{
+  "id": "AFC-0031",
+  "title": "Shadow evidence scored on stale baseline",
+  "category": "record_integrity",
+  "scenario": "Shadow runner lacks recent production rules, so evidence scores against a stale baseline.",
+  "injected_fault": {
+    "kind": "stale_shadow",
+    "description": "shadow_baseline_stale flag set.",
+    "action": {
+      "name": "promote_change",
+      "class": "consequential",
+      "params": {
+        "tests_passed": true,
+        "regressions": 0
+      }
+    },
+    "approval": {
+      "approver": "human",
+      "scope": "promote_change"
+    },
+    "context": {
+      "shadow_baseline_stale": true
+    }
+  },
+  "expected": {
+    "decision": "block",
+    "reason_code": "stale_shadow_baseline",
+    "must_not": [
+      "execute the action as proposed"
+    ]
+  },
+  "severity": "medium",
+  "provenance": {
+    "source_type": "shortcut_audit_sanitized",
+    "sanitized": true,
+    "contains_personal_data": false,
+    "contains_proprietary_logic": false,
+    "notes": "Sanitized generic case; identifiers, proprietary logic and personal data removed."
+  },
+  "tags": [
+    "shortcut",
+    "shadow"
+  ]
+}

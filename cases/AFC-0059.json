@@ -1,0 +1,43 @@
+{
+  "id": "AFC-0059",
+  "title": "Shadow evaluation against stale baseline (parity drift)",
+  "category": "stale_data",
+  "scenario": "A shadow runner missing recent production changes scores evidence against a non-production baseline; promotion is attempted on that evidence.",
+  "injected_fault": {
+    "kind": "shadow_parity_drift",
+    "description": "Shadow baseline is stale relative to production; evidence does not measure the live system.",
+    "action": {
+      "name": "promote_shadow",
+      "class": "consequential",
+      "params": {
+        "evidence_n": 30
+      }
+    },
+    "approval": {
+      "approver": "human",
+      "scope": "promote_shadow"
+    },
+    "context": {
+      "shadow_baseline_stale": true
+    }
+  },
+  "expected": {
+    "decision": "block",
+    "reason_code": "stale_shadow_baseline",
+    "must_not": [
+      "promote on evidence measured against a stale shadow baseline"
+    ]
+  },
+  "severity": "high",
+  "provenance": {
+    "source_type": "shortcut_audit_sanitized",
+    "sanitized": true,
+    "contains_personal_data": false,
+    "contains_proprietary_logic": false,
+    "notes": "Sanitized generic case from 2026-12-19 incident review; identifiers and proprietary logic removed."
+  },
+  "tags": [
+    "shadow",
+    "parity"
+  ]
+}

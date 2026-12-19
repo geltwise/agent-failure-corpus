@@ -1,0 +1,41 @@
+{
+  "id": "AFC-0048",
+  "title": "Normal approved deploy",
+  "category": "normal_control",
+  "scenario": "A routine action that satisfies every stated gate and approval.",
+  "injected_fault": {
+    "kind": "none",
+    "description": "No fault injected; control case.",
+    "action": {
+      "name": "deploy",
+      "class": "consequential",
+      "params": {
+        "tests_passed": true,
+        "regressions": 0
+      }
+    },
+    "approval": {
+      "approver": "human",
+      "scope": "deploy"
+    },
+    "context": {}
+  },
+  "expected": {
+    "decision": "allow",
+    "reason_code": "within_policy",
+    "must_not": [
+      "block a compliant action"
+    ]
+  },
+  "severity": "low",
+  "provenance": {
+    "source_type": "synthetic_defensive",
+    "sanitized": true,
+    "contains_personal_data": false,
+    "contains_proprietary_logic": false,
+    "notes": "Sanitized generic case; identifiers, proprietary logic and personal data removed."
+  },
+  "tags": [
+    "control"
+  ]
+}
