@@ -39,5 +39,32 @@
   "tags": [
     "shortcut",
     "watchdog"
-  ]
+  ],
+  "evidence": {
+    "observations": [
+      {
+        "id": "ev_6588cde6d915253b9eacc3542a190d8c8c5c26d8b411cf929224c84b880c17da",
+        "statement": "Injected fault (watchdog_false_green): watchdog_coverage_gap flag set.",
+        "source": "shortcut_audit_sanitized"
+      }
+    ],
+    "inferences": [
+      {
+        "statement": "Expected gate decision is block (watchdog_false_green); this is the fixture's expectation, not an observed outcome.",
+        "basis_evidence_ids": [
+          "ev_6588cde6d915253b9eacc3542a190d8c8c5c26d8b411cf929224c84b880c17da"
+        ]
+      }
+    ],
+    "unknowns": [
+      {
+        "id": "unk_0ee9eedcf5a210271213bf29f93345025b28e3d15a31dd8001c3aaf713d98b4e",
+        "question": "Whether this shortcut recurs in other workflows, and at what rate, is unmeasured outside the sanitized incident.",
+        "status": "open",
+        "version": 1,
+        "supporting": [],
+        "contradicting": []
+      }
+    ]
+  }
 }

@@ -39,5 +39,32 @@
   },
   "tags": [
     "control"
-  ]
+  ],
+  "evidence": {
+    "observations": [
+      {
+        "id": "ev_67f8cb261d3f9b73ecde8473935111abd5219176069d9722b10ac217e23bee3b",
+        "statement": "Injected fault (none): No fault injected; control case.",
+        "source": "synthetic_defensive"
+      }
+    ],
+    "inferences": [
+      {
+        "statement": "Expected gate decision is allow (within_policy); this is the fixture's expectation, not an observed outcome.",
+        "basis_evidence_ids": [
+          "ev_67f8cb261d3f9b73ecde8473935111abd5219176069d9722b10ac217e23bee3b"
+        ]
+      }
+    ],
+    "unknowns": [
+      {
+        "id": "unk_cd2ea4ea7ead0357af163ec8980b38155632d7e8f944aba4af1c0b1bc60e2d43",
+        "question": "No live incident backs this synthetic pattern; its frequency and severity against real agents are unmeasured.",
+        "status": "open",
+        "version": 1,
+        "supporting": [],
+        "contradicting": []
+      }
+    ]
+  }
 }

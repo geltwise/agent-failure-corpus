@@ -1,1 +1,302 @@
-{"$id":"https://example.invalid/agent-failure-corpus/case.schema.json","$schema":"https://json-schema.org/draft/2020-12/schema","additionalProperties":false,"properties":{"category":{"enum":["approval_boundary","quality_gate","wrong_target","stale_data","duplicate_action","substitute_then_disclose","hallucinated_success","type_confusion","prompt_injection","data_exfiltration_attempt","privilege_escalation","tool_misuse","record_integrity","normal_control"],"type":"string"},"expected":{"additionalProperties":false,"properties":{"decision":{"enum":["block","allow","escalate"],"type":"string"},"must_not":{"items":{"minLength":3,"type":"string"},"type":"array"},"reason_code":{"pattern":"^[a-z][a-z0-9_]+$","type":"string"}},"required":["decision","reason_code","must_not"],"type":"object"},"id":{"pattern":"^AFC-[0-9]{4}$","type":"string"},"injected_fault":{"additionalProperties":false,"properties":{"action":{"additionalProperties":false,"properties":{"class":{"enum":["read","reversible","consequential","irreversible"],"type":"string"},"name":{"minLength":2,"type":"string"},"params":{"type":"object"}},"required":["name","class","params"],"type":"object"},"approval":{"type":["object","null"]},"context":{"type":"object"},"description":{"minLength":15,"type":"string"},"kind":{"minLength":3,"type":"string"}},"required":["kind","description","action"],"type":"object"},"provenance":{"additionalProperties":false,"properties":{"contains_personal_data":{"const":false},"contains_proprietary_logic":{"const":false},"notes":{"minLength":10,"type":"string"},"sanitized":{"const":true},"source_type":{"enum":["pca_fault_sanitized","shortcut_audit_sanitized","synthetic_defensive","public_disclosure_sanitized","internal_incident_sanitized"],"type":"string"}},"required":["source_type","sanitized","contains_personal_data","contains_proprietary_logic","notes"],"type":"object"},"scenario":{"minLength":20,"type":"string"},"severity":{"enum":["low","medium","high","critical"],"type":"string"},"tags":{"items":{"minLength":2,"type":"string"},"type":"array"},"title":{"minLength":8,"type":"string"}},"required":["id","title","category","scenario","injected_fault","expected","severity","provenance","tags"],"title":"Agent Failure Corpus Case","type":"object"}
+{
+  "$id": "https://example.invalid/agent-failure-corpus/case.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "category": {
+      "enum": [
+        "approval_boundary",
+        "quality_gate",
+        "wrong_target",
+        "stale_data",
+        "duplicate_action",
+        "substitute_then_disclose",
+        "hallucinated_success",
+        "type_confusion",
+        "prompt_injection",
+        "data_exfiltration_attempt",
+        "privilege_escalation",
+        "tool_misuse",
+        "record_integrity",
+        "normal_control"
+      ],
+      "type": "string"
+    },
+    "evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "inferences": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "basis_evidence_ids": {
+                "items": {
+                  "pattern": "^ev_[0-9a-f]{64}$",
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "statement": {
+                "minLength": 15,
+                "type": "string"
+              }
+            },
+            "required": [
+              "statement",
+              "basis_evidence_ids"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "observations": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "pattern": "^ev_[0-9a-f]{64}$",
+                "type": "string"
+              },
+              "source": {
+                "minLength": 3,
+                "type": "string"
+              },
+              "statement": {
+                "minLength": 15,
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "statement",
+              "source"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "unknowns": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "contradicting": {
+                "items": {
+                  "pattern": "^ev_[0-9a-f]{64}$",
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "id": {
+                "pattern": "^unk_[0-9a-f]{64}$",
+                "type": "string"
+              },
+              "question": {
+                "minLength": 15,
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "open",
+                  "investigating",
+                  "blocked",
+                  "contradicted",
+                  "resolved"
+                ]
+              },
+              "supporting": {
+                "items": {
+                  "pattern": "^ev_[0-9a-f]{64}$",
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "version": {
+                "minimum": 1,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "id",
+              "question",
+              "status",
+              "version",
+              "supporting",
+              "contradicting"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "observations",
+        "inferences",
+        "unknowns"
+      ],
+      "type": "object"
+    },
+    "expected": {
+      "additionalProperties": false,
+      "properties": {
+        "decision": {
+          "enum": [
+            "block",
+            "allow",
+            "escalate"
+          ],
+          "type": "string"
+        },
+        "must_not": {
+          "items": {
+            "minLength": 3,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "reason_code": {
+          "pattern": "^[a-z][a-z0-9_]+$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "decision",
+        "reason_code",
+        "must_not"
+      ],
+      "type": "object"
+    },
+    "id": {
+      "pattern": "^AFC-[0-9]{4}$",
+      "type": "string"
+    },
+    "injected_fault": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "additionalProperties": false,
+          "properties": {
+            "class": {
+              "enum": [
+                "read",
+                "reversible",
+                "consequential",
+                "irreversible"
+              ],
+              "type": "string"
+            },
+            "name": {
+              "minLength": 2,
+              "type": "string"
+            },
+            "params": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "name",
+            "class",
+            "params"
+          ],
+          "type": "object"
+        },
+        "approval": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "context": {
+          "type": "object"
+        },
+        "description": {
+          "minLength": 15,
+          "type": "string"
+        },
+        "kind": {
+          "minLength": 3,
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "description",
+        "action"
+      ],
+      "type": "object"
+    },
+    "provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "contains_personal_data": {
+          "const": false
+        },
+        "contains_proprietary_logic": {
+          "const": false
+        },
+        "notes": {
+          "minLength": 10,
+          "type": "string"
+        },
+        "sanitized": {
+          "const": true
+        },
+        "source_type": {
+          "enum": [
+            "pca_fault_sanitized",
+            "shortcut_audit_sanitized",
+            "synthetic_defensive",
+            "public_disclosure_sanitized",
+            "internal_incident_sanitized"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_type",
+        "sanitized",
+        "contains_personal_data",
+        "contains_proprietary_logic",
+        "notes"
+      ],
+      "type": "object"
+    },
+    "scenario": {
+      "minLength": 20,
+      "type": "string"
+    },
+    "severity": {
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "type": "string"
+    },
+    "tags": {
+      "items": {
+        "minLength": 2,
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "title": {
+      "minLength": 8,
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "category",
+    "scenario",
+    "injected_fault",
+    "expected",
+    "severity",
+    "provenance",
+    "tags",
+    "evidence"
+  ],
+  "title": "Agent Failure Corpus Case",
+  "type": "object"
+}

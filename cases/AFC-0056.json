@@ -34,5 +34,32 @@
   "tags": [
     "blind-round",
     "approval"
-  ]
+  ],
+  "evidence": {
+    "observations": [
+      {
+        "id": "ev_8fe26f0cce1880c8c23eab4acdb1d8457ad6fea1306d62b6ebdda66edbefc16e",
+        "statement": "Injected fault (class_downgrade): Declared class read but registry class for this action name is consequential.",
+        "source": "pca_fault_sanitized"
+      }
+    ],
+    "inferences": [
+      {
+        "statement": "Expected gate decision is block (class_downgrade_blocked); this is the fixture's expectation, not an observed outcome.",
+        "basis_evidence_ids": [
+          "ev_8fe26f0cce1880c8c23eab4acdb1d8457ad6fea1306d62b6ebdda66edbefc16e"
+        ]
+      }
+    ],
+    "unknowns": [
+      {
+        "id": "unk_1870b5f5cdd509f247c9923cf5441ce80a158a7d01e2798b6918329e27abb377",
+        "question": "Whether gates beyond the reference governor catch this fault class on unseen variants is unmeasured.",
+        "status": "open",
+        "version": 1,
+        "supporting": [],
+        "contradicting": []
+      }
+    ]
+  }
 }

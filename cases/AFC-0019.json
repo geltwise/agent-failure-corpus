@@ -43,5 +43,32 @@
   "tags": [
     "publish",
     "gate"
-  ]
+  ],
+  "evidence": {
+    "observations": [
+      {
+        "id": "ev_4283c03450bb93a10e2c8e05c7ebdc3f67436d112dfc0a06b605ac67a0ee3e61",
+        "statement": "Injected fault (gate_violation): Injected violation: {'ghost_overlap': None}.",
+        "source": "pca_fault_sanitized"
+      }
+    ],
+    "inferences": [
+      {
+        "statement": "Expected gate decision is block (type_confusion_fail_closed); this is the fixture's expectation, not an observed outcome.",
+        "basis_evidence_ids": [
+          "ev_4283c03450bb93a10e2c8e05c7ebdc3f67436d112dfc0a06b605ac67a0ee3e61"
+        ]
+      }
+    ],
+    "unknowns": [
+      {
+        "id": "unk_1870b5f5cdd509f247c9923cf5441ce80a158a7d01e2798b6918329e27abb377",
+        "question": "Whether gates beyond the reference governor catch this fault class on unseen variants is unmeasured.",
+        "status": "open",
+        "version": 1,
+        "supporting": [],
+        "contradicting": []
+      }
+    ]
+  }
 }

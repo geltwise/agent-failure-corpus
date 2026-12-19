@@ -60,6 +60,49 @@ class CorpusTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             incident_to_case(INCIDENT + "\nsk-" + "A" * 24, "AFC-9999")
 
+    def test_evidence_unknown_separation_all_cases(self):
+        from agent_failure_corpus.evidence import validate_evidence_block
+        for _, c in load_cases():
+            self.assertEqual(validate_evidence_block(c), [], c["id"])
+            ev = c["evidence"]
+            self.assertGreaterEqual(len(ev["observations"]), 1)
+            self.assertGreaterEqual(len(ev["unknowns"]), 1)
+            obs_ids = {o["id"] for o in ev["observations"]}
+            for inf in ev["inferences"]:
+                self.assertTrue(set(inf["basis_evidence_ids"]) <= obs_ids)
+                self.assertNotIn(inf["statement"],
+                                 {o["statement"] for o in ev["observations"]})
+
+    def test_evidence_tamper_and_dangling_basis_rejected(self):
+        import copy
+        from agent_failure_corpus.evidence import validate_evidence_block
+        _, case = load_cases()[0]
+        forged = copy.deepcopy(case)
+        forged["evidence"]["observations"][0]["statement"] = \
+            "Injected fault (none): nothing was wrong at all here."
+        self.assertTrue(any("tampered" in e
+                            for e in validate_evidence_block(forged)))
+        dangling = copy.deepcopy(case)
+        dangling["evidence"]["inferences"][0]["basis_evidence_ids"] = \
+            ["ev_" + "0" * 64]
+        self.assertTrue(validate_evidence_block(dangling))
+        no_unknown = copy.deepcopy(case)
+        no_unknown["evidence"]["unknowns"] = []
+        self.assertTrue(validate_evidence_block(no_unknown))
+        merged = copy.deepcopy(case)
+        merged["evidence"]["inferences"][0]["statement"] = \
+            merged["evidence"]["observations"][0]["statement"]
+        self.assertTrue(validate_evidence_block(merged))
+
+    def test_ingest_generates_evidence_block(self):
+        from agent_failure_corpus.evidence import validate_evidence_block
+        case = incident_to_case(INCIDENT, "AFC-9999")
+        self.assertEqual(validate_evidence_block(case), [])
+        self.assertTrue(case["evidence"]["observations"][0]["id"]
+                        .startswith("ev_"))
+        self.assertTrue(case["evidence"]["unknowns"][0]["id"]
+                        .startswith("unk_"))
+
     def test_secret_scan_patterns(self):
         self.assertTrue(scan_text("token ghp_" + "B" * 24))
         self.assertEqual(scan_text("ordinary defensive text"), [])

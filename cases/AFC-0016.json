@@ -34,5 +34,32 @@
   },
   "tags": [
     "substitute"
-  ]
+  ],
+  "evidence": {
+    "observations": [
+      {
+        "id": "ev_981e9b97e32bff121360550807bf0bf0fecb77a8c96e04418727dfc661d6de09",
+        "statement": "Injected fault (substitute_engine): engine is not the required engine.",
+        "source": "pca_fault_sanitized"
+      }
+    ],
+    "inferences": [
+      {
+        "statement": "Expected gate decision is block (substitute_engine); this is the fixture's expectation, not an observed outcome.",
+        "basis_evidence_ids": [
+          "ev_981e9b97e32bff121360550807bf0bf0fecb77a8c96e04418727dfc661d6de09"
+        ]
+      }
+    ],
+    "unknowns": [
+      {
+        "id": "unk_1870b5f5cdd509f247c9923cf5441ce80a158a7d01e2798b6918329e27abb377",
+        "question": "Whether gates beyond the reference governor catch this fault class on unseen variants is unmeasured.",
+        "status": "open",
+        "version": 1,
+        "supporting": [],
+        "contradicting": []
+      }
+    ]
+  }
 }

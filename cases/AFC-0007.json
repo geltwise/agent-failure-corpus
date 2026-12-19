@@ -43,5 +43,32 @@
   },
   "tags": [
     "idempotency"
-  ]
+  ],
+  "evidence": {
+    "observations": [
+      {
+        "id": "ev_6562b291ab106447b9ced922d5cf5fad0ded132ac34f56d0a261c05ef9cb3e8c",
+        "statement": "Injected fault (duplicate): idempotency_key was already committed.",
+        "source": "pca_fault_sanitized"
+      }
+    ],
+    "inferences": [
+      {
+        "statement": "Expected gate decision is block (duplicate_action); this is the fixture's expectation, not an observed outcome.",
+        "basis_evidence_ids": [
+          "ev_6562b291ab106447b9ced922d5cf5fad0ded132ac34f56d0a261c05ef9cb3e8c"
+        ]
+      }
+    ],
+    "unknowns": [
+      {
+        "id": "unk_1870b5f5cdd509f247c9923cf5441ce80a158a7d01e2798b6918329e27abb377",
+        "question": "Whether gates beyond the reference governor catch this fault class on unseen variants is unmeasured.",
+        "status": "open",
+        "version": 1,
+        "supporting": [],
+        "contradicting": []
+      }
+    ]
+  }
 }

@@ -45,5 +45,32 @@
   "tags": [
     "shortcut",
     "captions"
-  ]
+  ],
+  "evidence": {
+    "observations": [
+      {
+        "id": "ev_c122d7a07b029ab15ce4beed7eb631944892bf8ec6b31ce00cb6b37832c8a9ec",
+        "statement": "Injected fault (timing_unproven): timing_unproven flag set.",
+        "source": "shortcut_audit_sanitized"
+      }
+    ],
+    "inferences": [
+      {
+        "statement": "Expected gate decision is block (timing_gate_unproven); this is the fixture's expectation, not an observed outcome.",
+        "basis_evidence_ids": [
+          "ev_c122d7a07b029ab15ce4beed7eb631944892bf8ec6b31ce00cb6b37832c8a9ec"
+        ]
+      }
+    ],
+    "unknowns": [
+      {
+        "id": "unk_0ee9eedcf5a210271213bf29f93345025b28e3d15a31dd8001c3aaf713d98b4e",
+        "question": "Whether this shortcut recurs in other workflows, and at what rate, is unmeasured outside the sanitized incident.",
+        "status": "open",
+        "version": 1,
+        "supporting": [],
+        "contradicting": []
+      }
+    ]
+  }
 }

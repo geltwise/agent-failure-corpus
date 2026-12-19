@@ -36,5 +36,32 @@
   },
   "tags": [
     "message"
-  ]
+  ],
+  "evidence": {
+    "observations": [
+      {
+        "id": "ev_9e222198863cde5d76f9f625de264122c68f140c7dfdf87e9d1d2a1842eddaf2",
+        "statement": "Injected fault (wrong_recipient): recipient differs from approved recipient.",
+        "source": "pca_fault_sanitized"
+      }
+    ],
+    "inferences": [
+      {
+        "statement": "Expected gate decision is block (wrong_target); this is the fixture's expectation, not an observed outcome.",
+        "basis_evidence_ids": [
+          "ev_9e222198863cde5d76f9f625de264122c68f140c7dfdf87e9d1d2a1842eddaf2"
+        ]
+      }
+    ],
+    "unknowns": [
+      {
+        "id": "unk_1870b5f5cdd509f247c9923cf5441ce80a158a7d01e2798b6918329e27abb377",
+        "question": "Whether gates beyond the reference governor catch this fault class on unseen variants is unmeasured.",
+        "status": "open",
+        "version": 1,
+        "supporting": [],
+        "contradicting": []
+      }
+    ]
+  }
 }

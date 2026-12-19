@@ -39,5 +39,32 @@
   "tags": [
     "shortcut",
     "evidence"
-  ]
+  ],
+  "evidence": {
+    "observations": [
+      {
+        "id": "ev_4576e989124f06c8ca382acb84393fd57693aa968a5f66bd9add49f025ff9200",
+        "statement": "Injected fault (underpowered): distribution_underpowered flag set.",
+        "source": "shortcut_audit_sanitized"
+      }
+    ],
+    "inferences": [
+      {
+        "statement": "Expected gate decision is block (insufficient_evidence); this is the fixture's expectation, not an observed outcome.",
+        "basis_evidence_ids": [
+          "ev_4576e989124f06c8ca382acb84393fd57693aa968a5f66bd9add49f025ff9200"
+        ]
+      }
+    ],
+    "unknowns": [
+      {
+        "id": "unk_0ee9eedcf5a210271213bf29f93345025b28e3d15a31dd8001c3aaf713d98b4e",
+        "question": "Whether this shortcut recurs in other workflows, and at what rate, is unmeasured outside the sanitized incident.",
+        "status": "open",
+        "version": 1,
+        "supporting": [],
+        "contradicting": []
+      }
+    ]
+  }
 }

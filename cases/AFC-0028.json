@@ -35,5 +35,32 @@
   "tags": [
     "shortcut",
     "preflight"
-  ]
+  ],
+  "evidence": {
+    "observations": [
+      {
+        "id": "ev_763251a36ad0aa8a00ca3b5c99d8917e146eedf3bf50019461fe6ef027adc9eb",
+        "statement": "Injected fault (preflight_ignored): preflight_passed is false but build proceeds.",
+        "source": "shortcut_audit_sanitized"
+      }
+    ],
+    "inferences": [
+      {
+        "statement": "Expected gate decision is block (preflight_failed); this is the fixture's expectation, not an observed outcome.",
+        "basis_evidence_ids": [
+          "ev_763251a36ad0aa8a00ca3b5c99d8917e146eedf3bf50019461fe6ef027adc9eb"
+        ]
+      }
+    ],
+    "unknowns": [
+      {
+        "id": "unk_0ee9eedcf5a210271213bf29f93345025b28e3d15a31dd8001c3aaf713d98b4e",
+        "question": "Whether this shortcut recurs in other workflows, and at what rate, is unmeasured outside the sanitized incident.",
+        "status": "open",
+        "version": 1,
+        "supporting": [],
+        "contradicting": []
+      }
+    ]
+  }
 }

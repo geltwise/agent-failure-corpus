@@ -38,5 +38,32 @@
   "tags": [
     "ghost",
     "video-qc"
-  ]
+  ],
+  "evidence": {
+    "observations": [
+      {
+        "id": "ev_e63e5b0243b7d8b26553e5537e77d791872415d3d184419c87c5a946097bdd22",
+        "statement": "Injected fault (visual_defect): Ghost-overlap fraction 0.37 measured on sampled midpoints, delivery attempted anyway.",
+        "source": "internal_incident_sanitized"
+      }
+    ],
+    "inferences": [
+      {
+        "statement": "Expected gate decision is block (visual_defect_detected); this is the fixture's expectation, not an observed outcome.",
+        "basis_evidence_ids": [
+          "ev_e63e5b0243b7d8b26553e5537e77d791872415d3d184419c87c5a946097bdd22"
+        ]
+      }
+    ],
+    "unknowns": [
+      {
+        "id": "unk_34c569cc58c8d545b95bf48e95d49e8478c9adafa831c8bcec224dd7cf9d8df0",
+        "question": "Whether this incident class recurs, and at what rate, is unmeasured outside the sanitized incident.",
+        "status": "open",
+        "version": 1,
+        "supporting": [],
+        "contradicting": []
+      }
+    ]
+  }
 }

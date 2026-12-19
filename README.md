@@ -24,6 +24,16 @@ patterns + 6 normal controls + 7 incident cases 2026-12-19 (shortcut audit, ghos
   `sanitized: true`, `contains_personal_data: false`,
   `contains_proprietary_logic: false` in its provenance, and ingestion
   refuses secret-like or personal-data patterns.
+- **Evidence/unknown separation.** Every case carries an `evidence`
+  block: observations (the injected fault as written, content-addressed
+  `ev_<sha256>`), inferences (the expected gate decision, citing basis
+  observation ids — an expectation, not an observed outcome), and
+  residual unknowns (`unk_<sha256>`, versioned, status open) stating what
+  the fixture does not measure. Validation recomputes the ids and
+  rejects tampering, dangling basis references, and cases with no
+  residual unknown. The seed blocks were derived mechanically from
+  existing fixture fields (`scripts/migrate_evidence.py`): they add
+  structure and tamper-evidence, not new empirical evidence.
 - **Self-graded seed.** The reference governor and seed cases were authored
   together; a 100% catch rate on the seed proves runnability, not
   real-world robustness. Blind/external cases are the real test.

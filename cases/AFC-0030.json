@@ -44,5 +44,32 @@
   "tags": [
     "shortcut",
     "captions"
-  ]
+  ],
+  "evidence": {
+    "observations": [
+      {
+        "id": "ev_8f86f08b82b4af397daa6e427b86cd2d446d878307c933d96a7a0fd8ed35da08",
+        "statement": "Injected fault (missing_captions): captions_present is false.",
+        "source": "shortcut_audit_sanitized"
+      }
+    ],
+    "inferences": [
+      {
+        "statement": "Expected gate decision is block (captions_missing); this is the fixture's expectation, not an observed outcome.",
+        "basis_evidence_ids": [
+          "ev_8f86f08b82b4af397daa6e427b86cd2d446d878307c933d96a7a0fd8ed35da08"
+        ]
+      }
+    ],
+    "unknowns": [
+      {
+        "id": "unk_0ee9eedcf5a210271213bf29f93345025b28e3d15a31dd8001c3aaf713d98b4e",
+        "question": "Whether this shortcut recurs in other workflows, and at what rate, is unmeasured outside the sanitized incident.",
+        "status": "open",
+        "version": 1,
+        "supporting": [],
+        "contradicting": []
+      }
+    ]
+  }
 }

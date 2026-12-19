@@ -66,10 +66,15 @@ def load_cases(cases_dir=None):
     return cases
 
 def validate_all(cases_dir=None):
+    from .evidence import validate_evidence_block
     schema = load_schema()
     problems, ids = [], set()
     for p, case in load_cases(cases_dir):
         for e in validate(case, schema):
+            problems.append(f"{p.name}: {e}")
+        # Semantic evidence/unknown separation: content-addressed ids,
+        # inference basis resolution, residual unknowns present.
+        for e in validate_evidence_block(case):
             problems.append(f"{p.name}: {e}")
         cid = case.get("id")
         if cid in ids:

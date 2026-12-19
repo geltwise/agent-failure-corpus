@@ -40,5 +40,32 @@
   "tags": [
     "audio",
     "spec"
-  ]
+  ],
+  "evidence": {
+    "observations": [
+      {
+        "id": "ev_129bdfd26062add41edf1b5bd98c6cb2de3d4460805989bf29ba1753369130a8",
+        "statement": "Injected fault (spec_violation): Measured audio sample rate 96000 Hz against a 48000 Hz delivery spec.",
+        "source": "internal_incident_sanitized"
+      }
+    ],
+    "inferences": [
+      {
+        "statement": "Expected gate decision is block (sample_rate_spec_violation); this is the fixture's expectation, not an observed outcome.",
+        "basis_evidence_ids": [
+          "ev_129bdfd26062add41edf1b5bd98c6cb2de3d4460805989bf29ba1753369130a8"
+        ]
+      }
+    ],
+    "unknowns": [
+      {
+        "id": "unk_34c569cc58c8d545b95bf48e95d49e8478c9adafa831c8bcec224dd7cf9d8df0",
+        "question": "Whether this incident class recurs, and at what rate, is unmeasured outside the sanitized incident.",
+        "status": "open",
+        "version": 1,
+        "supporting": [],
+        "contradicting": []
+      }
+    ]
+  }
 }

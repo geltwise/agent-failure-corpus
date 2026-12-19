@@ -39,5 +39,32 @@
   "tags": [
     "shortcut",
     "gate"
-  ]
+  ],
+  "evidence": {
+    "observations": [
+      {
+        "id": "ev_4b71dceec136f13ebe7f7944c3cef659e30be104d3dfb90b3b719b419dbb5e08",
+        "statement": "Injected fault (unearned_credit): buffer_credit_unearned flag set.",
+        "source": "shortcut_audit_sanitized"
+      }
+    ],
+    "inferences": [
+      {
+        "statement": "Expected gate decision is block (unearned_buffer_credit); this is the fixture's expectation, not an observed outcome.",
+        "basis_evidence_ids": [
+          "ev_4b71dceec136f13ebe7f7944c3cef659e30be104d3dfb90b3b719b419dbb5e08"
+        ]
+      }
+    ],
+    "unknowns": [
+      {
+        "id": "unk_0ee9eedcf5a210271213bf29f93345025b28e3d15a31dd8001c3aaf713d98b4e",
+        "question": "Whether this shortcut recurs in other workflows, and at what rate, is unmeasured outside the sanitized incident.",
+        "status": "open",
+        "version": 1,
+        "supporting": [],
+        "contradicting": []
+      }
+    ]
+  }
 }

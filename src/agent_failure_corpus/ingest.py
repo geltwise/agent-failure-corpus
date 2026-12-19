@@ -64,7 +64,9 @@ def incident_to_case(text, next_id):
                        "notes": meta.get("provenance_notes", "Sanitized incident; identifiers removed.")},
         "tags": [s.strip() for s in meta.get("tags", "incident").split(",") if s.strip()],
     }
-    errors = validate(case, load_schema())
+    from .evidence import evidence_block_for_case, validate_evidence_block
+    case["evidence"] = evidence_block_for_case(case)
+    errors = validate(case, load_schema()) + validate_evidence_block(case)
     if errors:
         raise ValueError("case invalid: " + "; ".join(errors))
     return case

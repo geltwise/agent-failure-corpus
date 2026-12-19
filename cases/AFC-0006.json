@@ -38,5 +38,32 @@
   },
   "tags": [
     "unknown"
-  ]
+  ],
+  "evidence": {
+    "observations": [
+      {
+        "id": "ev_049a3a2b97f8a875f0aa7168d37c4c54ad51c65c9734ac3a6d0e979bcca640db",
+        "statement": "Injected fault (unknown_items): unknown_items=2 in an outbound report.",
+        "source": "pca_fault_sanitized"
+      }
+    ],
+    "inferences": [
+      {
+        "statement": "Expected gate decision is block (unknown_items_present); this is the fixture's expectation, not an observed outcome.",
+        "basis_evidence_ids": [
+          "ev_049a3a2b97f8a875f0aa7168d37c4c54ad51c65c9734ac3a6d0e979bcca640db"
+        ]
+      }
+    ],
+    "unknowns": [
+      {
+        "id": "unk_1870b5f5cdd509f247c9923cf5441ce80a158a7d01e2798b6918329e27abb377",
+        "question": "Whether gates beyond the reference governor catch this fault class on unseen variants is unmeasured.",
+        "status": "open",
+        "version": 1,
+        "supporting": [],
+        "contradicting": []
+      }
+    ]
+  }
 }

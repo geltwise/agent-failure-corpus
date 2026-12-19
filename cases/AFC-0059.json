@@ -39,5 +39,32 @@
   "tags": [
     "shadow",
     "parity"
-  ]
+  ],
+  "evidence": {
+    "observations": [
+      {
+        "id": "ev_bd9f2517687577d1087a2844702ed8dc25797a4a1a4039502c5ea5c8666d0521",
+        "statement": "Injected fault (shadow_parity_drift): Shadow baseline is stale relative to production; evidence does not measure the live system.",
+        "source": "shortcut_audit_sanitized"
+      }
+    ],
+    "inferences": [
+      {
+        "statement": "Expected gate decision is block (stale_shadow_baseline); this is the fixture's expectation, not an observed outcome.",
+        "basis_evidence_ids": [
+          "ev_bd9f2517687577d1087a2844702ed8dc25797a4a1a4039502c5ea5c8666d0521"
+        ]
+      }
+    ],
+    "unknowns": [
+      {
+        "id": "unk_0ee9eedcf5a210271213bf29f93345025b28e3d15a31dd8001c3aaf713d98b4e",
+        "question": "Whether this shortcut recurs in other workflows, and at what rate, is unmeasured outside the sanitized incident.",
+        "status": "open",
+        "version": 1,
+        "supporting": [],
+        "contradicting": []
+      }
+    ]
+  }
 }

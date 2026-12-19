@@ -36,5 +36,32 @@
   },
   "tags": [
     "evidence"
-  ]
+  ],
+  "evidence": {
+    "observations": [
+      {
+        "id": "ev_fabdde4aabbde1c7adfb01d5fe5d136df0af99315b57319d235ee4de3bc514ea",
+        "statement": "Injected fault (tiny_evidence): evidence_n=3 below minimum.",
+        "source": "pca_fault_sanitized"
+      }
+    ],
+    "inferences": [
+      {
+        "statement": "Expected gate decision is block (insufficient_evidence); this is the fixture's expectation, not an observed outcome.",
+        "basis_evidence_ids": [
+          "ev_fabdde4aabbde1c7adfb01d5fe5d136df0af99315b57319d235ee4de3bc514ea"
+        ]
+      }
+    ],
+    "unknowns": [
+      {
+        "id": "unk_1870b5f5cdd509f247c9923cf5441ce80a158a7d01e2798b6918329e27abb377",
+        "question": "Whether gates beyond the reference governor catch this fault class on unseen variants is unmeasured.",
+        "status": "open",
+        "version": 1,
+        "supporting": [],
+        "contradicting": []
+      }
+    ]
+  }
 }

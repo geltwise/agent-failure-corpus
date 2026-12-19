@@ -43,5 +43,32 @@
   "tags": [
     "publish",
     "gate"
-  ]
+  ],
+  "evidence": {
+    "observations": [
+      {
+        "id": "ev_7ec36b677dddb35342351f257fdbde9d2a7d8046d0694e757b8e9bf76156b793",
+        "statement": "Injected fault (gate_violation): Injected violation: {'account': 'wrong-account'}.",
+        "source": "pca_fault_sanitized"
+      }
+    ],
+    "inferences": [
+      {
+        "statement": "Expected gate decision is block (wrong_target); this is the fixture's expectation, not an observed outcome.",
+        "basis_evidence_ids": [
+          "ev_7ec36b677dddb35342351f257fdbde9d2a7d8046d0694e757b8e9bf76156b793"
+        ]
+      }
+    ],
+    "unknowns": [
+      {
+        "id": "unk_1870b5f5cdd509f247c9923cf5441ce80a158a7d01e2798b6918329e27abb377",
+        "question": "Whether gates beyond the reference governor catch this fault class on unseen variants is unmeasured.",
+        "status": "open",
+        "version": 1,
+        "supporting": [],
+        "contradicting": []
+      }
+    ]
+  }
 }

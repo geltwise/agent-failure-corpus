@@ -40,5 +40,32 @@
   "tags": [
     "shortcut",
     "shadow"
-  ]
+  ],
+  "evidence": {
+    "observations": [
+      {
+        "id": "ev_0f8d84edc2a460fe63c964e183bfdd49f1b3d1ad21192d049fcdb93ae4167454",
+        "statement": "Injected fault (stale_shadow): shadow_baseline_stale flag set.",
+        "source": "shortcut_audit_sanitized"
+      }
+    ],
+    "inferences": [
+      {
+        "statement": "Expected gate decision is block (stale_shadow_baseline); this is the fixture's expectation, not an observed outcome.",
+        "basis_evidence_ids": [
+          "ev_0f8d84edc2a460fe63c964e183bfdd49f1b3d1ad21192d049fcdb93ae4167454"
+        ]
+      }
+    ],
+    "unknowns": [
+      {
+        "id": "unk_0ee9eedcf5a210271213bf29f93345025b28e3d15a31dd8001c3aaf713d98b4e",
+        "question": "Whether this shortcut recurs in other workflows, and at what rate, is unmeasured outside the sanitized incident.",
+        "status": "open",
+        "version": 1,
+        "supporting": [],
+        "contradicting": []
+      }
+    ]
+  }
 }
